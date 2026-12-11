@@ -6,8 +6,11 @@ export interface ProjectItem {
   tags: string[]
   iconName: 'Shield' | 'Monitor' | 'Globe' | 'ShoppingBag' | 'Code' | 'Cpu' | 'Zap'
   github: string
+  live?: string
+  repo?: string
   color: string
   image?: string
+  imageAlt?: string
   screenshots?: string[]
   videoUrl?: string
 }
@@ -118,9 +121,12 @@ export const DEFAULT_SITE_DATA: SiteData = {
         'A live, crowdsourced NEPA light tracker for Nigeria — report "light dey" or "light no dey" for your area, check live status anywhere across all 774 LGAs, and see an Area Light Score before you rent. Real-time sync, no login needed to report.',
       tags: ['React', 'TypeScript', 'Firebase', 'Firestore', 'PWA'],
       iconName: 'Zap',
-      github: 'https://lightdey-ng.vercel.app',
+      github: 'https://github.com/Dami-drayco/light-dey',
+      live: 'https://lightdey-ng.vercel.app',
+      repo: 'https://github.com/Dami-drayco/light-dey',
       color: 'bg-yellow-50',
-      image: '',
+      image: '/projects/lightdey.png',
+      imageAlt: 'LightDey home screen showing live NEPA light status and report buttons for a Lagos area',
       screenshots: [],
     },
     {
@@ -132,8 +138,10 @@ export const DEFAULT_SITE_DATA: SiteData = {
       tags: ['TypeScript', 'Live Tracking', 'Dispatch'],
       iconName: 'Globe',
       github: 'https://github.com/Dami-drayco/EDLTP',
+      repo: 'https://github.com/Dami-drayco/EDLTP',
       color: 'bg-red-50',
-      image: '',
+      image: '/projects/edltp.png',
+      imageAlt: 'EDLTP cover showing an emergency dispatch console with a live unit-tracking map',
       screenshots: [],
     },
     {
@@ -145,8 +153,10 @@ export const DEFAULT_SITE_DATA: SiteData = {
       tags: ['Python', 'React', 'SQLite', 'Telemetry'],
       iconName: 'Monitor',
       github: 'https://github.com/Dami-drayco/legit-monitor',
+      repo: 'https://github.com/Dami-drayco/legit-monitor',
       color: 'bg-blue-50',
-      image: '',
+      image: '/projects/legit-monitor.png',
+      imageAlt: 'Legit Monitor rental hub dashboard showing devices, users, sessions and activity overview',
       screenshots: [],
     },
     {
@@ -158,8 +168,10 @@ export const DEFAULT_SITE_DATA: SiteData = {
       tags: ['Python', 'FastAPI', 'React', 'RAG', 'LLM'],
       iconName: 'Cpu',
       github: 'https://github.com/Dami-drayco/draycobot',
+      repo: 'https://github.com/Dami-drayco/draycobot',
       color: 'bg-purple-50',
-      image: '',
+      image: '/projects/draycobot.png',
+      imageAlt: 'Drayco Bot futures dashboard showing paper balance, market pattern detection and RAG strategy signals',
       screenshots: [],
     },
   ],
@@ -221,7 +233,20 @@ export function loadSiteData(): SiteData {
     const parsed = JSON.parse(raw) as Partial<SiteData>
     return {
       hero: { ...DEFAULT_SITE_DATA.hero, ...parsed.hero },
-      projects: Array.isArray(parsed.projects) ? parsed.projects : DEFAULT_SITE_DATA.projects,
+      projects: Array.isArray(parsed.projects)
+        ? parsed.projects.map((proj) => {
+            const def = DEFAULT_SITE_DATA.projects.find((d) => d.id === proj.id)
+            if (!def) return proj
+            return {
+              ...def,
+              ...proj,
+              image: proj.image || def.image,
+              imageAlt: proj.imageAlt || def.imageAlt,
+              live: proj.live || def.live,
+              repo: proj.repo || def.repo,
+            }
+          })
+        : DEFAULT_SITE_DATA.projects,
       wipBuilds: Array.isArray(parsed.wipBuilds) ? parsed.wipBuilds : DEFAULT_SITE_DATA.wipBuilds,
       about: { ...DEFAULT_SITE_DATA.about, ...parsed.about },
       services: Array.isArray(parsed.services) ? parsed.services : DEFAULT_SITE_DATA.services,
