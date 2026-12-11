@@ -109,37 +109,51 @@ export default function Projects({ projects }: ProjectsProps) {
                         ))}
                       </div>
 
-                      <div className="pt-2">
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="shine group inline-flex items-center gap-2 px-5 py-2.5 bg-white text-[#111111] border-2 border-[#111111] rounded-xl font-bold text-sm shadow-[3px_3px_0px_#111111] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#111111] transition-all"
-                        >
-                          View Project
-                          <ExternalLink size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </a>
+                      <div className="pt-2 flex flex-wrap gap-3">
+                        {project.live && (
+                          <a
+                            href={project.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="shine group inline-flex items-center gap-2 px-5 py-2.5 bg-[#111111] text-white border-2 border-[#111111] rounded-xl font-bold text-sm shadow-[3px_3px_0px_rgba(17,17,17,0.45)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_rgba(17,17,17,0.45)] transition-all"
+                          >
+                            View Live
+                            <ExternalLink size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </a>
+                        )}
+                        {(project.repo || project.github) && (
+                          <a
+                            href={project.repo || project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="shine group inline-flex items-center gap-2 px-5 py-2.5 bg-white text-[#111111] border-2 border-[#111111] rounded-xl font-bold text-sm shadow-[3px_3px_0px_#111111] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#111111] transition-all"
+                          >
+                            <Code size={16} />
+                            GitHub
+                          </a>
+                        )}
                       </div>
                     </div>
 
                     <div className="lg:col-span-5">
                       <Tilt max={5}>
-                      <div className="shine bg-white text-[#111111] rounded-2xl border-2 border-[#111111] shadow-[5px_5px_0px_#111111] overflow-hidden h-64 flex items-center justify-center relative">
-                        {project.image ? (
+                      <div className="shine group/preview bg-white text-[#111111] rounded-2xl border-2 border-[#111111] shadow-[5px_5px_0px_#111111] overflow-hidden h-64 flex items-center justify-center relative">
+                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-black/25">
+                          <span className="animate-floaty inline-block">
+                            <Icon size={64} />
+                          </span>
+                          <span className="text-xs font-bold uppercase tracking-widest text-black/40">
+                            {project.title}
+                          </span>
+                        </div>
+                        {project.image && (
                           <img
                             src={project.image}
-                            alt={project.title}
-                            className="w-full h-full object-cover"
+                            alt={project.imageAlt || `${project.title} preview`}
+                            loading="lazy"
+                            onError={(e) => { e.currentTarget.style.display = 'none' }}
+                            className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/preview:scale-105"
                           />
-                        ) : (
-                          <div className="flex flex-col items-center gap-3 text-black/25">
-                            <span className="animate-floaty inline-block">
-                              <Icon size={64} />
-                            </span>
-                            <span className="text-xs font-bold uppercase tracking-widest text-black/40">
-                              {project.title}
-                            </span>
-                          </div>
                         )}
                       </div>
                       </Tilt>
