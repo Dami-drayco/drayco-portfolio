@@ -13,7 +13,7 @@ export default function About({ data }: AboutProps) {
   return (
     <section id="about" className="relative py-24 px-4 sm:px-6 lg:px-8 bg-white/50 overflow-hidden">
       <div aria-hidden className="animate-floaty-slow pointer-events-none absolute -right-10 top-16 h-28 w-28 rounded-full border-2 border-dashed border-[#111111]/20" />
-      <div aria-hidden className="animate-spin-slow pointer-events-none absolute left-[4%] bottom-14 hidden h-12 w-12 rounded-xl bg-[#f5c518]/40 border-2 border-[#111111]/20 lg:block" />
+      <div aria-hidden className="animate-spin-slow pointer-events-none absolute left-[4%] bottom-14 hidden h-12 w-12 rounded-xl bg-[#0B7A43]/40 border-2 border-[#111111]/20 lg:block" />
 
       <div className="relative max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
@@ -26,7 +26,7 @@ export default function About({ data }: AboutProps) {
                 viewport={{ once: true }}
                 transition={{ type: 'spring', stiffness: 240, damping: 13 }}
                 whileHover={reduce ? undefined : { rotate: 1.5, scale: 1.06 }}
-                className="shine inline-block px-3 py-0.5 bg-[#f5c518] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] rounded-xl cursor-default"
+                className="shine inline-block px-3 py-0.5 bg-[#0B7A43] text-white border-2 border-[#111111] shadow-[3px_3px_0px_#111111] rounded-xl cursor-default"
               >
                 Me
               </motion.span>
@@ -68,7 +68,7 @@ export default function About({ data }: AboutProps) {
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.2 + gi * 0.14 + ii * 0.06, type: 'spring', stiffness: 340, damping: 15 }}
-                      whileHover={reduce ? undefined : { scale: 1.1, rotate: ii % 2 ? 3 : -3, backgroundColor: '#f5c518' }}
+                      whileHover={reduce ? undefined : { scale: 1.1, rotate: ii % 2 ? 3 : -3, backgroundColor: '#0B7A43', color: '#ffffff' }}
                       className="px-3 py-1.5 bg-[#f7f5f0] border border-[#111111] rounded-lg text-sm font-bold cursor-default"
                     >
                       {item}

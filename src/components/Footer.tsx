@@ -13,7 +13,7 @@ export default function Footer() {
           <p>
             © {YEAR}{' '}
             <span className="font-black text-[#111111]">
-              Drayco<span className="text-[#f5c518]">.</span>
+              Drayco<span className="text-[#0B7A43]">.</span>
             </span>{' '}
             Built with React + Tailwind.
           </p>
@@ -21,7 +21,7 @@ export default function Footer() {
           <motion.a
             href="#home"
             aria-label="Back to top"
-            whileHover={reduce ? undefined : { y: -4, backgroundColor: '#f5c518' }}
+            whileHover={reduce ? undefined : { y: -4, backgroundColor: '#0B7A43', color: '#ffffff' }}
             whileTap={reduce ? undefined : { scale: 0.92 }}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#111111] bg-white text-[#111111] shadow-[3px_3px_0px_#111111]"
           >

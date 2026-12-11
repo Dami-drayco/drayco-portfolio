@@ -16,7 +16,7 @@ const ICON_MAP = {
 const FOLDER_THEMES = [
   { bg: 'bg-[#2f54eb]', text: 'text-white', subtext: 'text-white/85', tab: 'bg-[#2f54eb] text-white' },
   { bg: 'bg-[#d94826]', text: 'text-white', subtext: 'text-white/85', tab: 'bg-[#d94826] text-white' },
-  { bg: 'bg-[#f5c518]', text: 'text-[#111111]', subtext: 'text-[#111111]/80', tab: 'bg-[#f5c518] text-[#111111]' },
+  { bg: 'bg-[#0B7A43]', text: 'text-white', subtext: 'text-white/85', tab: 'bg-[#0B7A43] text-white' },
   { bg: 'bg-[#c4b5fd]', text: 'text-[#111111]', subtext: 'text-[#111111]/80', tab: 'bg-[#c4b5fd] text-[#111111]' },
 ]
 
@@ -33,12 +33,12 @@ export default function Projects({ projects }: ProjectsProps) {
       <div className="max-w-6xl mx-auto">
         <Reveal className="mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] text-xs font-bold uppercase tracking-wider mb-4">
-            <Folder size={14} className="fill-[#f5c518]" />
+            <Folder size={14} className="fill-[#0B7A43]" />
             01 · Selected Work
           </div>
           <h2 className="text-4xl sm:text-5xl font-black tracking-tight mb-3">
             Selected{" "}
-            <span className="inline-block px-3 py-0.5 bg-[#f5c518] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] rounded-xl">
+            <span className="inline-block px-3 py-0.5 bg-[#0B7A43] text-white border-2 border-[#111111] shadow-[3px_3px_0px_#111111] rounded-xl">
               Projects
             </span>
           </h2>

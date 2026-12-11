@@ -6,7 +6,7 @@ export function BackgroundFX() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div className="dot-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,black,transparent)]" />
-      <div className="animate-aurora absolute -top-32 -left-32 h-[28rem] w-[28rem] rounded-full bg-[#f5c518]/35 blur-3xl" />
+      <div className="animate-aurora absolute -top-32 -left-32 h-[28rem] w-[28rem] rounded-full bg-[#0B7A43]/35 blur-3xl" />
       <div
         className="animate-aurora absolute top-1/3 -right-40 h-[26rem] w-[26rem] rounded-full bg-[#c4b5fd]/40 blur-3xl"
         style={{ animationDelay: '-6s' }}
@@ -42,7 +42,7 @@ export function CursorGlow() {
     <motion.div
       aria-hidden
       style={{ x: sx, y: sy }}
-      className="pointer-events-none fixed top-0 left-0 z-40 hidden h-[360px] w-[360px] rounded-full bg-[#f5c518]/15 blur-3xl md:block"
+      className="pointer-events-none fixed top-0 left-0 z-40 hidden h-[360px] w-[360px] rounded-full bg-[#0B7A43]/15 blur-3xl md:block"
     />
   )
 }
@@ -55,7 +55,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-[#f5c518]"
+      className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-[#0B7A43]"
     />
   )
 }
@@ -74,7 +74,7 @@ export function Marquee({ items }: { items: string[] }) {
             {row.map((item, i) => (
               <span key={`${half}-${i}`} className="flex items-center gap-8 text-sm font-black uppercase tracking-widest whitespace-nowrap">
                 {item}
-                <span className="text-[#f5c518]">✦</span>
+                <span className="text-[#0B7A43]">✦</span>
               </span>
             ))}
           </div>

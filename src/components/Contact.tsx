@@ -12,9 +12,9 @@ export default function Contact({ data }: ContactProps) {
   return (
     <section id="contact" className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <Sparkles className="animate-floaty absolute top-14 left-[10%] text-[#f5c518] fill-[#f5c518]/40" size={28} />
+        <Sparkles className="animate-floaty absolute top-14 left-[10%] text-[#0B7A43] fill-[#0B7A43]/40" size={28} />
         <Sparkles className="animate-floaty-slow absolute bottom-16 right-[12%] text-[#2f54eb]" size={24} />
-        <div className="animate-aurora absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f5c518]/20 blur-3xl" />
+        <div className="animate-aurora absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0B7A43]/20 blur-3xl" />
       </div>
 
       <div className="relative max-w-3xl mx-auto text-center">
@@ -27,7 +27,7 @@ export default function Contact({ data }: ContactProps) {
               viewport={{ once: true }}
               transition={{ type: 'spring', stiffness: 240, damping: 13 }}
               whileHover={reduce ? undefined : { rotate: 1.5, scale: 1.06 }}
-              className="shine inline-block px-3 py-0.5 bg-[#f5c518] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] rounded-xl cursor-default"
+              className="shine inline-block px-3 py-0.5 bg-[#0B7A43] text-white border-2 border-[#111111] shadow-[3px_3px_0px_#111111] rounded-xl cursor-default"
             >
               work together
             </motion.span>
@@ -42,7 +42,7 @@ export default function Contact({ data }: ContactProps) {
             <Magnetic>
               <a
                 href={`mailto:${data.email}`}
-                className="shine group inline-flex items-center gap-2 px-8 py-4 bg-[#111111] text-white border-2 border-[#111111] rounded-2xl font-bold shadow-[4px_4px_0px_#f5c518] hover:shadow-[7px_7px_0px_#f5c518] transition-shadow w-full sm:w-auto justify-center"
+                className="shine group inline-flex items-center gap-2 px-8 py-4 bg-[#111111] text-white border-2 border-[#111111] rounded-2xl font-bold shadow-[4px_4px_0px_#0B7A43] hover:shadow-[7px_7px_0px_#0B7A43] transition-shadow w-full sm:w-auto justify-center"
               >
                 <Mail size={20} className="transition-transform group-hover:-rotate-12 group-hover:scale-110" />
                 Send me an email
@@ -53,7 +53,7 @@ export default function Contact({ data }: ContactProps) {
                 href={data.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shine group inline-flex items-center gap-2 px-8 py-4 bg-white border-2 border-[#111111] rounded-2xl font-bold shadow-[4px_4px_0px_#111111] hover:bg-[#f5c518] transition-colors w-full sm:w-auto justify-center"
+                className="shine group inline-flex items-center gap-2 px-8 py-4 bg-white border-2 border-[#111111] rounded-2xl font-bold shadow-[4px_4px_0px_#111111] hover:bg-[#0B7A43] hover:text-white transition-colors w-full sm:w-auto justify-center"
               >
                 <ExternalLink size={20} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 GitHub

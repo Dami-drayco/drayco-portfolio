@@ -36,7 +36,7 @@ export default function Navbar() {
         <div className={`flex items-center justify-between transition-all duration-300 ${scrolled ? 'h-14' : 'h-16'}`}>
           <a href="#home" className="group text-xl font-bold tracking-tight" aria-label="Drayco — home">
             Drayco
-            <span className="inline-block text-[#f5c518] transition-transform duration-300 group-hover:rotate-[360deg] group-hover:scale-150">
+            <span className="inline-block text-[#0B7A43] transition-transform duration-300 group-hover:rotate-[360deg] group-hover:scale-150">
               .
             </span>
           </a>
@@ -62,7 +62,7 @@ export default function Navbar() {
               initial={reduce ? false : { opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.5, type: 'spring', stiffness: 300, damping: 15 }}
-              whileHover={reduce ? undefined : { rotate: 8, scale: 1.15, backgroundColor: '#f5c518' }}
+              whileHover={reduce ? undefined : { rotate: 8, scale: 1.15, backgroundColor: '#0B7A43', color: '#ffffff' }}
               className="p-2 rounded-lg border-2 border-transparent hover:border-[#111111] transition-colors"
             >
               <ExternalLink size={20} />
