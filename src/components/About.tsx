@@ -1,67 +1,83 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import type { AboutData } from '../data/siteData'
-
-const skills = [
-  { category: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "JavaScript"] },
-  { category: "Backend", items: ["Python", "FastAPI", "Flask", "Node.js", "SQLAlchemy"] },
-  { category: "Tools & Others", items: ["Chrome Extensions", "OpenCV", "Git", "Docker", "ML Basics"] },
-]
+import { Reveal } from './motion'
 
 interface AboutProps {
   data: AboutData
 }
 
 export default function About({ data }: AboutProps) {
+  const reduce = useReducedMotion()
+  const paragraphs = data.paragraphs?.length ? data.paragraphs : [data.bio1, data.bio2]
+
   return (
-    <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 bg-white/50">
-      <div className="max-w-6xl mx-auto">
+    <section id="about" className="relative py-24 px-4 sm:px-6 lg:px-8 bg-white/50 overflow-hidden">
+      <div aria-hidden className="animate-floaty-slow pointer-events-none absolute -right-10 top-16 h-28 w-28 rounded-full border-2 border-dashed border-[#111111]/20" />
+      <div aria-hidden className="animate-spin-slow pointer-events-none absolute left-[4%] bottom-14 hidden h-12 w-12 rounded-xl bg-[#f5c518]/40 border-2 border-[#111111]/20 lg:block" />
+
+      <div className="relative max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
+          <Reveal>
             <h2 className="text-4xl sm:text-5xl font-black tracking-tight mb-6">
-              About{" "}
-              <span className="inline-block px-3 py-0.5 bg-[#f5c518] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] rounded-xl">
+              About{' '}
+              <motion.span
+                initial={reduce ? false : { rotate: 4, scale: 0.8 }}
+                whileInView={{ rotate: -1.5, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ type: 'spring', stiffness: 240, damping: 13 }}
+                whileHover={reduce ? undefined : { rotate: 1.5, scale: 1.06 }}
+                className="shine inline-block px-3 py-0.5 bg-[#f5c518] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] rounded-xl cursor-default"
+              >
                 Me
-              </span>
+              </motion.span>
             </h2>
             <div className="space-y-4 text-gray-600 leading-relaxed">
               {data.image && (
-                <div className="rounded-2xl overflow-hidden border border-black/5 mb-6 max-w-md">
-                  <img src={data.image} alt="About" className="w-full h-56 object-cover" />
-                </div>
+                <motion.div
+                  whileHover={reduce ? undefined : { rotate: -1, scale: 1.02 }}
+                  className="rounded-2xl overflow-hidden border-2 border-[#111111] shadow-[5px_5px_0px_#111111] mb-6 max-w-md"
+                >
+                  <img src={data.image} alt="Portrait of Damilare Olugbemi" className="w-full h-56 object-cover" />
+                </motion.div>
               )}
-              <p>{data.bio1}</p>
-              <p>{data.bio2}</p>
+              {paragraphs.map((para, i) => (
+                <Reveal key={i} delay={0.1 + i * 0.12} y={16}>
+                  <p>{para}</p>
+                </Reveal>
+              ))}
             </div>
-          </motion.div>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="space-y-6"
-          >
-            {skills.map((skill) => (
-              <div key={skill.category} className="bg-white rounded-2xl border-2 border-[#111111] shadow-[4px_4px_0px_#111111] p-5">
+          <div className="space-y-6">
+            {data.skillGroups.map((skill, gi) => (
+              <motion.div
+                key={skill.id ?? skill.category}
+                initial={reduce ? false : { opacity: 0, x: 50, rotate: gi % 2 ? 1 : -1 }}
+                whileInView={{ opacity: 1, x: 0, rotate: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.6, delay: gi * 0.14, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={reduce ? undefined : { y: -5, rotate: gi % 2 ? 0.6 : -0.6, boxShadow: '7px 7px 0px #111111' }}
+                className="bg-white rounded-2xl border-2 border-[#111111] shadow-[4px_4px_0px_#111111] p-5"
+              >
                 <h3 className="font-black mb-3">{skill.category}</h3>
                 <div className="flex flex-wrap gap-2">
-                  {skill.items.map((item) => (
-                    <span
+                  {skill.items.map((item, ii) => (
+                    <motion.span
                       key={item}
-                      className="px-3 py-1.5 bg-[#f7f5f0] border border-[#111111] rounded-lg text-sm font-bold"
+                      initial={reduce ? false : { opacity: 0, scale: 0.5 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.2 + gi * 0.14 + ii * 0.06, type: 'spring', stiffness: 340, damping: 15 }}
+                      whileHover={reduce ? undefined : { scale: 1.1, rotate: ii % 2 ? 3 : -3, backgroundColor: '#f5c518' }}
+                      className="px-3 py-1.5 bg-[#f7f5f0] border border-[#111111] rounded-lg text-sm font-bold cursor-default"
                     >
                       {item}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

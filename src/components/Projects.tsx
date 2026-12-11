@@ -1,4 +1,6 @@
-import { ExternalLink, Shield, Monitor, Globe, ShoppingBag, Code, Cpu, Folder } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ExternalLink, Shield, Monitor, Globe, ShoppingBag, Code, Cpu, Folder, Zap } from 'lucide-react'
+import { Reveal, Tilt } from './motion'
 import type { ProjectItem } from '../data/siteData'
 
 const ICON_MAP = {
@@ -8,6 +10,7 @@ const ICON_MAP = {
   ShoppingBag,
   Code,
   Cpu,
+  Zap,
 }
 
 const FOLDER_THEMES = [
@@ -22,12 +25,13 @@ interface ProjectsProps {
 }
 
 export default function Projects({ projects }: ProjectsProps) {
+  const reduce = useReducedMotion()
   if (!projects.length) return null
 
   return (
     <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-14">
+        <Reveal className="mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] text-xs font-bold uppercase tracking-wider mb-4">
             <Folder size={14} className="fill-[#f5c518]" />
             01 · Selected Work
@@ -41,7 +45,7 @@ export default function Projects({ projects }: ProjectsProps) {
           <p className="text-lg text-gray-600 max-w-2xl">
             Real-world applications focused on security, automation, and practical utility.
           </p>
-        </div>
+        </Reveal>
 
         {/* Vertically Stacked Sticky Folder Cards */}
         <div className="space-y-8">
@@ -56,6 +60,12 @@ export default function Projects({ projects }: ProjectsProps) {
                 className="sticky"
                 style={{ top: `${topOffset}px`, zIndex: index + 1 }}
               >
+                <motion.div
+                  initial={reduce ? false : { opacity: 0, y: 60, rotate: index % 2 ? 1.2 : -1.2, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+                  viewport={{ once: true, margin: '-80px' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                >
                 {/* Folder Tab */}
                 <div
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-t-2xl border-2 border-b-0 border-[#111111] text-xs font-black uppercase tracking-wider ${theme.tab}`}
@@ -84,13 +94,18 @@ export default function Projects({ projects }: ProjectsProps) {
                       </p>
 
                       <div className="flex flex-wrap gap-2 pt-1">
-                        {project.tags.map((tag) => (
-                          <span
+                        {project.tags.map((tag, ti) => (
+                          <motion.span
                             key={tag}
-                            className="px-3 py-1 bg-white text-[#111111] border-2 border-[#111111] rounded-full text-xs font-bold"
+                            initial={reduce ? false : { opacity: 0, scale: 0.5 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.25 + ti * 0.07, type: 'spring', stiffness: 320, damping: 15 }}
+                            whileHover={reduce ? undefined : { scale: 1.12, rotate: ti % 2 ? 3 : -3 }}
+                            className="px-3 py-1 bg-white text-[#111111] border-2 border-[#111111] rounded-full text-xs font-bold cursor-default"
                           >
                             {tag}
-                          </span>
+                          </motion.span>
                         ))}
                       </div>
 
@@ -99,16 +114,17 @@ export default function Projects({ projects }: ProjectsProps) {
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-[#111111] border-2 border-[#111111] rounded-xl font-bold text-sm shadow-[3px_3px_0px_#111111] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#111111] transition-all"
+                          className="shine group inline-flex items-center gap-2 px-5 py-2.5 bg-white text-[#111111] border-2 border-[#111111] rounded-xl font-bold text-sm shadow-[3px_3px_0px_#111111] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#111111] transition-all"
                         >
                           View Project
-                          <ExternalLink size={16} />
+                          <ExternalLink size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </a>
                       </div>
                     </div>
 
                     <div className="lg:col-span-5">
-                      <div className="bg-white text-[#111111] rounded-2xl border-2 border-[#111111] shadow-[5px_5px_0px_#111111] overflow-hidden h-64 flex items-center justify-center relative">
+                      <Tilt max={5}>
+                      <div className="shine bg-white text-[#111111] rounded-2xl border-2 border-[#111111] shadow-[5px_5px_0px_#111111] overflow-hidden h-64 flex items-center justify-center relative">
                         {project.image ? (
                           <img
                             src={project.image}
@@ -117,16 +133,20 @@ export default function Projects({ projects }: ProjectsProps) {
                           />
                         ) : (
                           <div className="flex flex-col items-center gap-3 text-black/25">
-                            <Icon size={64} />
+                            <span className="animate-floaty inline-block">
+                              <Icon size={64} />
+                            </span>
                             <span className="text-xs font-bold uppercase tracking-widest text-black/40">
                               {project.title}
                             </span>
                           </div>
                         )}
                       </div>
+                      </Tilt>
                     </div>
                   </div>
                 </article>
+                </motion.div>
               </div>
             )
           })}
