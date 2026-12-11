@@ -4,7 +4,7 @@ export interface ProjectItem {
   category?: string
   description: string
   tags: string[]
-  iconName: 'Shield' | 'Monitor' | 'Globe' | 'ShoppingBag' | 'Code' | 'Cpu'
+  iconName: 'Shield' | 'Monitor' | 'Globe' | 'ShoppingBag' | 'Code' | 'Cpu' | 'Zap'
   github: string
   color: string
   image?: string
@@ -102,7 +102,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     headingLine3: '& digital systems',
     subtitle:
       'Full-Stack Developer & CS Student. I create useful tools, automation systems, and secure applications that solve real problems.',
-    currentlyBuilding: 'Practical tools & systems',
+    currentlyBuilding: 'LightDey — live NEPA light tracker',
     projectCountLabel: '4+',
     stackLabel: 'Full',
     techStack: ['React', 'Next.js', 'Python', 'FastAPI', 'TypeScript', 'Flask', 'Chrome Ext'],
@@ -111,14 +111,27 @@ export const DEFAULT_SITE_DATA: SiteData = {
   },
   projects: [
     {
-      id: 'scamcheck',
-      title: 'ScamCheck (Scamlex)',
+      id: 'lightdey',
+      title: 'LightDey',
+      category: 'Live Product',
+      description:
+        'A live, crowdsourced NEPA light tracker for Nigeria — report "light dey" or "light no dey" for your area, check live status anywhere across all 774 LGAs, and see an Area Light Score before you rent. Real-time sync, no login needed to report.',
+      tags: ['React', 'TypeScript', 'Firebase', 'Firestore', 'PWA'],
+      iconName: 'Zap',
+      github: 'https://lightdey-ng.vercel.app',
+      color: 'bg-yellow-50',
+      image: '',
+      screenshots: [],
+    },
+    {
+      id: 'edltp',
+      title: 'EDLTP',
       category: 'Web Apps',
       description:
-        'An AI-powered scam and phishing detection ecosystem combining a Python (FastAPI/Flask) ML backend, Gmail webhook scanning, and a real-time Chrome extension that highlights suspicious DOM text.',
-      tags: ['Python', 'FastAPI', 'Flask', 'ML', 'Chrome Extension'],
-      iconName: 'Shield',
-      github: 'https://github.com/dami_drayco/scamcheck',
+        'Emergency Dispatch and Live Tracking Platform — a TypeScript system for dispatching emergency response and tracking units live.',
+      tags: ['TypeScript', 'Live Tracking', 'Dispatch'],
+      iconName: 'Globe',
+      github: 'https://github.com/Dami-drayco/EDLTP',
       color: 'bg-red-50',
       image: '',
       screenshots: [],
@@ -128,36 +141,23 @@ export const DEFAULT_SITE_DATA: SiteData = {
       title: 'Legit Monitor',
       category: 'Security',
       description:
-        'A dual-component rental laptop security and telemetry system pairing a Windows lock-screen/webcam agent (Python, Tkinter, OpenCV) with a centralized Flask and SQLAlchemy admin dashboard.',
-      tags: ['Python', 'Tkinter', 'OpenCV', 'Flask', 'SQLAlchemy'],
+        'A rental-laptop security and telemetry system for L.E.G.I.T Innovation Hub: a Windows agent with portal sign-in and webcam verification, activity recording, and a React admin dashboard for managing devices and sessions.',
+      tags: ['Python', 'React', 'SQLite', 'Telemetry'],
       iconName: 'Monitor',
-      github: 'https://github.com/dami_drayco/legit-monitor',
+      github: 'https://github.com/Dami-drayco/legit-monitor',
       color: 'bg-blue-50',
       image: '',
       screenshots: [],
     },
     {
-      id: 'legit-os',
-      title: 'Legit-OS',
-      category: 'Web Apps',
+      id: 'draycobot',
+      title: 'Drayco Bot',
+      category: 'AI / Automation',
       description:
-        'The web platform for L.E.G.I.T Innovation Hub, featuring facility galleries, an interactive lightbox viewer, and a 12-zone global time sync widget.',
-      tags: ['React', 'JavaScript', 'UI/UX'],
-      iconName: 'Globe',
-      github: 'https://github.com/dami_drayco/legit-os',
-      color: 'bg-emerald-50',
-      image: '',
-      screenshots: [],
-    },
-    {
-      id: 'mos-fabrics',
-      title: "Mo's Fabrics & Clothing",
-      category: 'Client Sites',
-      description:
-        'A full-stack Next.js and TypeScript e-commerce storefront and administrative management system designed for a fashion retail brand.',
-      tags: ['Next.js', 'TypeScript', 'E-commerce', 'Full-Stack'],
-      iconName: 'ShoppingBag',
-      github: 'https://github.com/dami_drayco/mos-fabrics',
+        'An autonomous crypto futures trading platform: upload trading literature, it indexes it with RAG, scans live market data, reasons with an LLM grounded in your strategy rules, and enforces deterministic Python risk controls before paper-trading.',
+      tags: ['Python', 'FastAPI', 'React', 'RAG', 'LLM'],
+      iconName: 'Cpu',
+      github: 'https://github.com/Dami-drayco/draycobot',
       color: 'bg-purple-50',
       image: '',
       screenshots: [],
@@ -209,7 +209,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     heading: "Let's work together",
     subtitle: 'Have a project in mind or want to collaborate? Feel free to reach out.',
     email: 'hello@drayco.dev',
-    github: 'https://github.com/dami_drayco',
+    github: 'https://github.com/Dami-drayco',
     location: 'Remote / Worldwide',
   },
 }
