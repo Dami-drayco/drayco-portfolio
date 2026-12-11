@@ -12,8 +12,8 @@ body {
 }
 
 ::selection {
-  background: #f5c518;
-  color: #111111;
+  background: #0B7A43;
+  color: #ffffff;
 }
 
 @keyframes marquee {
@@ -78,7 +78,7 @@ body {
   height: 3px;
   width: 100%;
   border-radius: 999px;
-  background: #f5c518;
+  background: #0B7A43;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);

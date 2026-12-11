@@ -39,14 +39,14 @@ function IntroLoader({ done }: { done: () => void }) {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="text-5xl font-black tracking-tight text-[#f7f5f0]"
           >
-            Drayco<span className="text-[#f5c518]">.</span>
+            Drayco<span className="text-[#0B7A43]">.</span>
           </motion.p>
         </div>
         <motion.div
           initial={reduce ? false : { scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.8, delay: 0.15, ease: 'easeInOut' }}
-          className="mx-auto mt-4 h-1.5 w-40 origin-left rounded-full bg-[#f5c518]"
+          className="mx-auto mt-4 h-1.5 w-40 origin-left rounded-full bg-[#0B7A43]"
         />
       </div>
     </motion.div>
