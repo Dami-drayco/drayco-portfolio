@@ -111,7 +111,7 @@ export default function AdminPanel({ data, onSave, onReset, onExit }: AdminPanel
       description: 'Describe what this project builds and solves.',
       tags: ['react', 'typescript'],
       iconName: 'Code',
-      github: 'https://github.com/dami_drayco',
+      github: 'https://github.com/Dami-drayco',
       color: 'bg-amber-50',
       image: '',
       screenshots: [],
