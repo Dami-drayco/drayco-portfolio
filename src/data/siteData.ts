@@ -221,7 +221,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
     heading: "Let's work together",
     subtitle: 'Have a project in mind or want to collaborate? Feel free to reach out.',
     email: 'hello@drayco.dev',
-    github: 'https://github.com/Dami-drayco',
+    github: 'https://github.com/Dami-drayco/',
     location: 'Remote / Worldwide',
   },
 }
