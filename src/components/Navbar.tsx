@@ -55,7 +55,7 @@ export default function Navbar() {
               </motion.a>
             ))}
             <motion.a
-              href="https://github.com/Dami-drayco"
+              href="https://github.com/Dami-drayco/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
@@ -112,7 +112,7 @@ export default function Navbar() {
                 </motion.a>
               ))}
               <a
-                href="https://github.com/Dami-drayco"
+                href="https://github.com/Dami-drayco/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 pt-2"

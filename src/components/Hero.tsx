@@ -92,7 +92,7 @@ export default function Hero({ data }: HeroProps) {
               </Magnetic>
               <Magnetic>
                 <a
-                  href="https://github.com/Dami-drayco"
+                  href="https://github.com/Dami-drayco/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="shine inline-flex items-center gap-2 px-6 py-3 bg-white border-2 border-[#111111] rounded-xl font-bold shadow-[4px_4px_0px_#111111] hover:bg-[#0B7A43] hover:text-white transition-colors"
